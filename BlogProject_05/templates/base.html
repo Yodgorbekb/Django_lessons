@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boltayev Blog</title>
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+</head>
+<body>
+    <header>
+        <h1><a href="{% url 'home' %}">Boltayev Blog</a></h1>
+    </header>
+    {% if user.is_authenticated %}
+        <p>Xush Kelibsiz {{ user.username }}</p>
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Chiqib ketish</button>
+        </form>
+    {% else %}
+        <a href="{% url 'login' %}"> Saytga Kirish</a>
+        <a href="{% url 'signup' %}"> Saytga Signup</a>
+    {% endif %} 
+    <div>
+        {% block content %}
+        {% endblock content %}
+    </div>
+    <footer>
+        <h2><a href="{% url 'post_new' %}">Yangi post yozish</a></h2>
+        <h2><a href="{% url 'login' %}">Login</a></h2>
+    </footer>
+</body>
+</html>
